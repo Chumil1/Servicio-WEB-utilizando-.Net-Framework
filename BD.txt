@@ -1,0 +1,19 @@
+-- Crear la base de datos
+CREATE DATABASE registro_gastos_avanzado;
+USE registro_gastos_avanzado;
+
+-- Crear la tabla de categorías
+CREATE TABLE categorias (
+    id_categoria INT AUTO_INCREMENT PRIMARY KEY,
+    nombre_categoria VARCHAR(50) NOT NULL UNIQUE
+);
+
+-- Crear la tabla de gastos
+CREATE TABLE gastos (
+    id_gasto INT AUTO_INCREMENT PRIMARY KEY,
+    fecha DATE NOT NULL,
+    monto DECIMAL(10, 2) NOT NULL,
+    descripcion VARCHAR(255),
+    id_categoria INT,
+    FOREIGN KEY (id_categoria) REFERENCES categorias(id_categoria)
+);
